@@ -1,0 +1,49 @@
+{
+  "project_name": "vortex",
+  "author": "Matheus",
+  "license": "MIT",
+  "header": {
+    "enabled": true,
+    "style": "doxygen",
+    "fields": [
+      "file",
+      "brief",
+      "author",
+      "date"
+    ],
+    "date_format": "2006-01-02"
+  },
+  "paths": {
+    "src": "src",
+    "include": "include",
+    "tests": "tests"
+  },
+  "namespace": {
+    "enabled": true,
+    "name": "vortex"
+  },
+  "generate": {
+    "default_type": "class",
+    "test_framework": "catch2",
+    "create_test": true
+  },
+  "architecture": {
+    "style": "hexagonal",
+    "layers": [
+      "core",
+      "adapters"
+    ],
+    "patterns": [
+      "repository",
+      "service",
+      "factory",
+      "command",
+      "observer",
+      "singleton",
+      "module"
+    ],
+    "placement": "by-layer",
+    "header_only": false,
+    "default_layer": "core"
+  }
+}

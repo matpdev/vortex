@@ -14,7 +14,7 @@ project(
 
 # Impede builds in-source, que misturam artefatos com o código fonte.
 if(CMAKE_SOURCE_DIR STREQUAL CMAKE_BINARY_DIR)
-    message(FATAL_ERROR
+  message(FATAL_ERROR
         "Build in-source detectado!\n"
         "Por favor, crie um diretório separado para o build:\n"
         "  cmake -B build\n"
@@ -65,11 +65,11 @@ list(APPEND CMAKE_MODULE_PATH "${CMAKE_CURRENT_SOURCE_DIR}/cmake")
 #   vcpkg install
 # (ou deixe o CMake fazer automaticamente via manifest mode)
 if(DEFINED ENV{VCPKG_ROOT} AND NOT DEFINED CMAKE_TOOLCHAIN_FILE)
-    set(CMAKE_TOOLCHAIN_FILE
+  set(CMAKE_TOOLCHAIN_FILE
         "$ENV{VCPKG_ROOT}/scripts/buildsystems/vcpkg.cmake"
         CACHE STRING "VCPKG toolchain file"
     )
-    message(STATUS "VCPKG: usando toolchain em ${CMAKE_TOOLCHAIN_FILE}")
+  message(STATUS "VCPKG: usando toolchain em ${CMAKE_TOOLCHAIN_FILE}")
 endif()
 
 # =============================================================================
@@ -90,7 +90,6 @@ include(CompilerWarnings)
 
 add_subdirectory(src)
 
-
 # =============================================================================
 # Testes
 # =============================================================================
@@ -100,9 +99,9 @@ add_subdirectory(src)
 option(VORTEX_BUILD_TESTS "Compilar os testes de vortex" ON)
 
 if(VORTEX_BUILD_TESTS)
-    message(STATUS "vortex: testes habilitados")
-    enable_testing()
-    add_subdirectory(tests)
+  message(STATUS "vortex: testes habilitados")
+  enable_testing()
+  add_subdirectory(tests)
 endif()
 
 # =============================================================================

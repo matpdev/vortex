@@ -8,6 +8,11 @@
 
 # ── Executável ────────────────────────────────────────────────────────────────
 
+find_package(CLI11                CONFIG REQUIRED)
+find_package(fmt                  CONFIG REQUIRED)
+find_package(spdlog               CONFIG REQUIRED)
+find_package(unofficial-sqlite3   CONFIG REQUIRED)
+
 add_executable(${PROJECT_NAME}
     main.cpp
     # Adicione outros arquivos .cpp aqui conforme o projeto crescer.
@@ -23,9 +28,10 @@ target_include_directories(${PROJECT_NAME}
 target_link_libraries(${PROJECT_NAME}
     PRIVATE
         project_warnings
-        # Adicione dependências aqui:
-        # fmt::fmt
-        # nlohmann_json::nlohmann_json
+        CLI11::CLI11
+        fmt::fmt
+        spdlog::spdlog
+        unofficial::sqlite3::sqlite3
 )
 
 set_target_properties(${PROJECT_NAME} PROPERTIES
@@ -33,5 +39,3 @@ set_target_properties(${PROJECT_NAME} PROPERTIES
     CXX_STANDARD_REQUIRED ON
     CXX_EXTENSIONS        OFF
 )
-
-
